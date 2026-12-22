@@ -2,12 +2,12 @@
 
 Source: [`xai-org/x-algorithm`](https://github.com/xai-org/x-algorithm), the
 code behind the For You feed, read at commit
-[`9106e9f`](https://github.com/xai-org/x-algorithm/tree/9106e9f33ee9cc6a92929fc798ae6c566e2841cb)
-(31 Oct 2026). Every claim below cites the file it comes from. X states that a
+[`706805e`](https://github.com/xai-org/x-algorithm/tree/706805eb64838b32149655d53aad106794f71122)
+(18 Dec 2026). Every claim below cites the file it comes from. X states that a
 cron job keeps the defaults in this code equal to the main production values,
 and that experiments on a small share of traffic can differ. Re-check this file
 when the repo changes: the weights have moved before (see the bidirectional
-boost history in [docs/BIDIRECTIONAL_BOOST_CHANGE](https://github.com/xai-org/x-algorithm/blob/9106e9f33ee9cc6a92929fc798ae6c566e2841cb/docs/BIDIRECTIONAL_BOOST_CHANGE.md)).
+boost history in [docs/BIDIRECTIONAL_BOOST_CHANGE](https://github.com/xai-org/x-algorithm/blob/706805eb64838b32149655d53aad106794f71122/docs/BIDIRECTIONAL_BOOST_CHANGE.md)).
 
 This file is facts. `algorithm-heuristics.md` turns them into posting rules.
 
@@ -45,10 +45,9 @@ From `home-mixer/params/param.rs` (lines ~402-520). These are the weights in
 effect: home-mixer computes each post's weighted score
 (`home-mixer/scorers/vm_ranker.rs`, `local_scores`) and sends it to the
 `vm-ranker` service, which reuses it and only applies the multipliers below.
-`vm-ranker/params.rs` carries its own copy with a few different values (like
-0.5, not interested -47.52, video open 0.07, continuous dwell time 0.004, post
-unexplored 0.02), used only when that service recomputes the score itself. The
-order of magnitude, and every conclusion in this file, is the same under either.
+`vm-ranker/params.rs` carries its own copy, used only when that service
+recomputes the score itself. At this commit every weight in the tables below is
+the same in both files (they differed in October).
 
 Positive actions:
 
@@ -57,22 +56,22 @@ Positive actions:
 | Share via copy link | **20.0** | the reader sends your post somewhere else |
 | Reply | **5.0** | the reader writes back |
 | Reply, on an **original** post by someone the viewer **mutually follows** | **5.0 + 15.0 = 20.0** | `BidirectionalFollowReplyWeightBoost`; applies only to originals, not replies or reposts (`xai-value-model/inputs.rs`, `bidirectional_boost_eligible`) |
-| Quote | **5.0** | the reader adds their own take on top of yours |
+| Quote | **7.0** | the reader adds their own take on top of yours |
 | Share via DM | **5.0** | the reader sends it to one person |
 | Follow author | **4.0** | the post makes the reader want more of you |
-| Share (generic) | 2.0 | |
+| Share (generic) | 2.118 | |
 | Repost | 1.0 | |
-| Favorite (like) | 0.66 | |
-| Click dwell time (predicted seconds after clicking into the post) | 0.4 | the reader opened it and stayed |
-| Click | 0.3 | |
+| Favorite (like) | 0.708 | |
+| Click dwell time (predicted seconds after clicking into the post) | 0.385 | the reader opened it and stayed |
+| Click | 0.274 | |
 | Open link | 0.2 | positive, not a penalty |
 | Dwell (probability of a dwell) | 0.05 | |
 | Photo expand | 0.05 | |
 | Quoted-post click | 0.05 | |
-| Video open | 0.02 | |
-| Post unexplored | 0.015 | in-network only |
-| Continuous dwell time (predicted seconds) | 0.006 | |
-| Profile click, video quality view, post video | **0.0** | currently switched off |
+| Post unexplored | 0.02 | in-network only |
+| Continuous dwell time (predicted seconds) | 0.0075 | |
+| Profile click, video quality view, video open | **0.0** | currently switched off |
+| `post_video` (`ServerTweetPostVideo`) | **25.0** | changed from 0.0 between 11 and 16 Dec 2026. The code gives no description. The name sits among viewer actions, so it probably predicts that the viewer goes on to post a video. **Not evidence that posts with video rank higher**: do not plan around it |
 
 Negative actions:
 
@@ -80,7 +79,7 @@ Negative actions:
 |---|---|
 | Report | **-234.0** |
 | Mute author | **-58.8** |
-| Not interested | **-52.272** |
+| Not interested | **-61.8** |
 | Block author | **-31.2** |
 | Not dwelled (scrolled past) | -0.02 |
 
@@ -162,8 +161,9 @@ Checked against the ranking path (`home-mixer/`, `xai-value-model/`,
   and a link to a low-quality or redirecting URL can trip the spam rule above.
 - **No Premium or verification boost** in the published weights or multipliers.
   (Grey-verified and high-PageRank accounts are exempt from some spam rules.)
-- **No video boost.** Video quality view and post-video weights are 0.0; video
-  open is 0.02. Video earns what any post earns: dwell, replies, shares.
+- **No documented video boost.** Video quality view and video open are 0.0. The
+  `post_video` weight of 25 is explained in the table above. Video earns what any post earns: dwell,
+  replies, shares.
 - **No hashtag rule** in ranking. Hashtags only matter through muted keywords
   and readers.
 - **No "first 30 minutes" second test.** The code has no rule that re-tests a

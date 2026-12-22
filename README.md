@@ -17,9 +17,9 @@ The facts, with file and line citations at a pinned commit, are in [`references/
 
 | The code says | So the skills now |
 |---|---|
-| Predicted actions are weighted: copy-link share **20**, reply **5** (20 from a mutual follow, on originals), quote **5**, DM share **5**, follow **4**, repost 1, like 0.66 | pick one goal per post from **Conversation, Send, Follow, Read-through** instead of "replies / reposts / likes / bookmarks" |
+| Predicted actions are weighted: copy-link share **20**, reply **5** (20 from a mutual follow, on originals), quote **7**, DM share **5**, follow **4**, repost 1, like 0.708 | pick one goal per post from **Conversation, Send, Follow, Read-through** instead of "replies / reposts / likes / bookmarks" |
 | There is **no bookmark weight** in ranking | stop optimising for saves; "save-worthy" content is planned as Send or Read-through |
-| Report -234, mute -58.8, not interested -52.3, block -31.2 | warn against off-niche rage bait and dunks, which earn mutes from the wrong readers |
+| Report -234, mute -58.8, not interested -61.8, block -31.2 | warn against off-niche rage bait and dunks, which earn mutes from the wrong readers |
 | Replies and reposts are **× 0.75** even for followers, and **filtered out** for non-followers | treat originals (and quotes, which are originals) as the reach format; replies as conversation |
 | A thread's tweets 2..N are replies | build tweet 1 to stand alone, and recommend **one long post** on Premium or an **Article** for depth |
 | Your 2nd post for the same viewer is × 0.625, 3rd × 0.44, floor × 0.25 | plan 1-3 strong originals a day instead of 2-4 |

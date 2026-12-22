@@ -9,6 +9,16 @@ Turn real X data into a read on what is working: which of your tweets landed and
 
 One honest limit: X gates the list of who **liked** a tweet, so a full liker roster is not reliably available. The signal here is **repliers + tweet performance**, which on X carries the real conversation anyway.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+
 ## When to use
 
 - "Analyze my last tweets / what is working for me"
@@ -39,7 +49,7 @@ The read layer uses **Apify** (no login, no cookies). Get a free token at `https
 1. **Pull the data.** For a handle: `lib.ApifyClient().fetch_user_tweets(handle, max_items=30)`. For a tweet's repliers: `fetch_tweet_replies(tweet_url)`. For a niche: `fetch_niche_top(query, sort="Top")`. For one tweet: `fetch_tweet(url_or_id)`. **Without a token**, the Apify MCP connector reads the same actor and is the only read path on claude.ai: call `xquik--x-tweet-scraper` and apply the mapping in `../../references/mcp-read-layer.md`. With neither, falls back to pasted data.
 2. **Rank by what the ranker values.** Score each tweet on replies and quotes
    first (weight 5 each in X's ranking code), reposts next (1), likes last
-   (0.66), and normalize against the author's follower count so a small
+   (0.708), and normalize against the author's follower count so a small
    account's breakout is not buried under a big account's average. Views show
    reach; replies show the conversation that earned it. Shares and follows are
    not in the public data, so say so rather than guessing them.
@@ -60,7 +70,7 @@ The read layer uses **Apify** (no login, no cookies). Get a free token at `https
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` Voice rules. Additional skill-specific rules:
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific rules:
 
 - Be honest that this reads **repliers, not likers** (X gates like-visibility). Do not imply a full liker roster.
 - **Normalize engagement by follower count** before calling a tweet a winner, or you extract "big account" effects, not "good tweet" effects.

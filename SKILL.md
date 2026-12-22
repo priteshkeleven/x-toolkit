@@ -22,8 +22,8 @@ every ranking claim against X's published For You code,
 `references/algorithm-heuristics.md` turns them into rules. The short version:
 
 - Weighted by predicted probability: copy-link share 20, reply 5 (20 from a
-  mutual follow on an original), quote 5, DM share 5, follow 4, repost 1, like
-  0.66. Report -234, mute -58.8, not interested -52.3, block -31.2.
+  mutual follow on an original), quote 7, DM share 5, follow 4, repost 1, like
+  0.708. Report -234, mute -58.8, not interested -61.8, block -31.2.
 - Every post picks one goal: **Conversation, Send, Follow or Read-through**.
   Bookmarks have no ranking weight; likes and reposts are side effects.
 - Originals carry reach: replies and reposts are × 0.75 for followers and not
@@ -39,6 +39,7 @@ every ranking claim against X's published For You code,
 - **Writing a single tweet or an auto-thread** -> use `x-post-writer`
 - **Building a long-form tweetstorm** (listicle / story / build-in-public) -> use `x-thread-builder`
 - **Removing AI tells from a draft, or auditing it before posting** -> use `x-humanizer` (rewrite plus `--mode audit` pre-publish review, which folds in the post-audit sub-tool)
+- **Checking a draft against your own rules, building those rules, or learning from what you changed before posting** -> use `x-humanizer` with `--mode judge`, `--mode rubric-setup` or `--mode learn`
 - **Reverse-engineering the hook from a viral tweet or thread** -> use `x-hook-extractor`
 - **Drafting a reply in a thread, or a quote tweet** -> use `x-reply-drafter`
 - **Planning a week of X content** -> use `x-content-planner`
@@ -49,7 +50,7 @@ every ranking claim against X's published For You code,
 - **Writing or formatting a long-form X Article** -> use `x-article`
 - **Working out what you actually have to say, or having nothing concrete for a draft to use** -> use `x-humanizer --mode interview`. It interviews you and fills the Story Bank every writing skill reads before drafting.
 
-## Core pattern
+## Where the rules live
 
 Every action-taking skill follows three steps:
 
@@ -113,51 +114,18 @@ expose `in_reply_to`. So `x-reply-drafter` always returns its draft as a
 copy-paste block for you to post as the reply or quote tweet yourself. Single
 tweets and threads auto-publish through Publora normally.
 
-## Voice rules (baked into every skill)
-
-1. Em dashes (`—`) capped at one per tweet (about 1 per 100 words in a long Premium post); replace the excess with a comma, colon or `..`, never a period. No en dashes between clauses, no double dashes.
-2. Use `..` as a soft pause when rhythm calls for it.
-3. Capitalize all personal, company, and product names. Lowercase a brand reads
-   as careless.
-4. Sentence starts can be lowercase (native X voice); names inside stay capitalized.
-5. Avoid AI vocabulary: `leverage`, `fundamentally`, `streamline`, `harness`,
-   `delve`, `unlock`, `foster`.
-6. Specific numbers beat adjectives. 2.4x beats "way better".
-7. One idea per tweet. Two ideas means two tweets, or a thread.
-8. The first line carries everything. There is no "see more" fold on X.
-9. 280 chars per tweet on a standard account (emoji count as 2). 25,000 on Premium, but tight beats long.
-10. 0-1 hashtag, 0-1 emoji, and only when each earns its place.
-
-(Canonical reference: `references/voice-rules.md`. See also
-`references/hook-formulas.md` and `references/algorithm-heuristics.md`.)
-
 ## How X URLs map
 
 | URL shape | Parsed to |
 |---|---|
-| `https://x.com/HANDLE/status/ID` | handle + tweet_id, type `tweet` |
-| `https://twitter.com/HANDLE/status/ID` | same (twitter.com normalized to x.com) |
-| `https://x.com/i/web/status/ID` | tweet_id only, type `tweet` |
-| `https://x.com/HANDLE` | handle, type `profile` |
+| `references/voice-rules.md` | the voice rules every draft follows |
+| `references/operating-rules.md` | the approval flow, how to run `lib/`, URL shapes, known gotchas |
+| `references/memory.md` | where your Voice Profile, Story Bank, rules (**rubric.md**) and approved posts live, so an update never wipes them; which rule wins |
+| `references/source-grounding.md` | `[MY TAKE]` for opinions you did not give, quotes word for word |
+| `references/hook-formulas.md`, `references/algorithm-heuristics.md` | the research the skills draw on |
+| `references/mcp-read-layer.md`, `references/untrusted-content.md` | reading X through the Apify connector, and treating what is read as data |
 
-`lib/url_parser.parse_x_url(url)` returns `{handle, tweet_id, url_type,
-canonical_url}`. A quote tweet is just a tweet URL; reply vs quote is a user
-choice, not a URL distinction.
-
-## Known gotchas
-
-- **Emoji are 2 chars on X.** A 278-char tweet with two emoji is over the 280
-  limit. Publora accounts for this when it splits.
-- **Links are not penalised, leaving is.** X's ranking code weights opening a
-  link at +0.2; the cost is the reader who leaves. Value in the post, link in a
-  reply or tweet 2+, never through a shortener. Full facts:
-  `references/x-ranking-signals.md`.
-- **Each tweet in a thread counts toward your X API quota.** A 5-tweet thread
-  uses 5 from your monthly limit.
-- **Partial thread failure** returns `status: partially_published` with the IDs
-  that did post. The published tweets stay live.
-- **No 2-level flattening.** Unlike LinkedIn, X replies nest naturally and there
-  is no parent-comment URN to resolve.
+## Setup
 
 ## Resources
 
@@ -170,3 +138,7 @@ choice, not a URL distinction.
 ## Acknowledgments
 
 Publishing powered by the [Publora REST API](https://publora.com/).
+
+## Where the rules live
+
+Each `skills/*/SKILL.md` reads the rules it runs on itself: `references/voice-rules.md`, `references/operating-rules.md` (approval flow, gotchas) and `references/memory.md` (the author's own files).

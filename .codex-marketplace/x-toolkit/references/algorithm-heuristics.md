@@ -24,24 +24,24 @@ The weights are what the ranker multiplies each predicted action by
 
 | Goal | Actions and weights | Write for it by |
 |---|---|---|
-| **Conversation** | reply 5, quote 5; reply 20 on an original from a mutual follow | a claim the right reader has an answer to, a question only this post could ask, a take they want to add to |
+| **Conversation** | reply 5, quote 7; reply 20 on an original from a mutual follow | a claim the right reader has an answer to, a question only this post could ask, a take they want to add to |
 | **Send** | share via copy link 20, share via DM 5, share 2 | something a reader would forward to one person: a fix, a number, a template, a checklist, a "this is exactly our problem" |
 | **Follow** | follow author 4 | a post that shows what the account reliably delivers, so the reader wants the next one |
-| **Read-through** | click dwell time 0.4 per predicted second, dwell; retrieval trained on read-through | depth that is finished, not padded: a long post, a thread or an Article people read to the end |
-| Reposts, likes | repost 1, like 0.66 | secondary. Never the primary goal of a post |
+| **Read-through** | click dwell time 0.385 per predicted second, dwell; retrieval trained on read-through | depth that is finished, not padded: a long post, a thread or an Article people read to the end |
+| Reposts, likes | repost 1, like 0.708 | secondary. Never the primary goal of a post |
 
 **Bookmarks are not a ranking goal.** The ranker has no bookmark weight. A
 "save this" post earns its rank through Send and Read-through, so plan it as
 one of those.
 
 The negative side outweighs everything: report -234, mute -58.8, not interested
--52.3, block -31.2. A post that makes the wrong reader likely to mute you can
+-61.8, block -31.2. A post that makes the wrong reader likely to mute you can
 cost more than its likes earn. Write for your audience, not for everyone.
 
 ## Rules from the code
 
 1. **Write for the reply, the quote and the send, not the like.** A reply is
-   worth about 7.6 likes and a copy-link share about 30, as predicted
+   worth about 7 likes and a copy-link share about 28, as predicted
    probabilities. Pick the goal before the hook.
 2. **Originals carry the reach.** Replies and reposts are discounted (× 0.75)
    even for your followers, and replies and reposts from you are filtered out
@@ -88,7 +88,7 @@ The code changes the old thread advice:
   earn the click on its own.
 - A **long post** (Premium) is one original: no reply discount, eligible for
   the small-account boost, and readers who click "Show more" and stay feed
-  click dwell time (0.4 per predicted second). When the account can post long,
+  click dwell time (0.385 per predicted second). When the account can post long,
   prefer one long post over a thread for depth.
 - An **Article** is the same bet at full length: one original card, a click,
   and minutes of dwell. Use it for anything that needs headers or images.

@@ -9,6 +9,23 @@ Ship a single tweet, or a tight 2-3 tweet micro-thread, using hook shapes that
 actually travel on X in 2026. Single-tweet formulas land a complete punch in
 the first line, because X has no "see more" fold.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+- The author's Voice Profile and Story Bank: run
+  `python3 "${CLAUDE_SKILL_DIR}/../../scripts/memory.py" where --plugin-data "${CLAUDE_PLUGIN_DATA}"`
+  from the user's working folder (never `cd` into the bundle first: the lookup
+  starts in the current folder) and read the `(read)` paths it prints. The folder on its `memory:` line
+  also holds the author's **rubric.md** and `gold/` (the `root` for `lib.memory`). Outside a
+  Claude Code plugin use `python3 <bundle root>/scripts/memory.py where`. They
+  live outside the bundle so an update cannot wipe them: `../../references/memory.md`.
+
 ## When to use
 
 - User says "write me a tweet about X"
@@ -39,16 +56,20 @@ The goals are the actions X's ranking code weights most (`../../references/algor
 
 | Goal | Ranked actions | Reach for |
 |---|---|---|
-| Conversation | reply 5, quote 5 (reply 20 from a mutual follow) | X1, X3, X4 |
+| Conversation | reply 5, quote 7 (reply 20 from a mutual follow) | X1, X3, X4 |
 | Send | copy-link share 20, DM share 5 | X2, X5, X11 |
 | Follow | follow author 4 | X3, X10 via `x-thread-builder` |
 | Read-through | click dwell time, dwell | a long post on Premium, or `x-thread-builder` / `x-article` |
 
 ## Steps
 
-**Voice profile first (all drafts).** If `../../references/voice-profile.md` has `filled: yes`, load it and match the user's voice fingerprint, hard rules, and CTA/link style throughout. If it is not filled, mention once that `x-humanizer --mode profile` can learn their voice from a few posts, then proceed with the generic voice rules.
+**Author memory (all drafts).** If the memory folder (see *Before you start*) holds an active **rubric.md**, open it and read every active rule before drafting. Those rules come before the bundle's voice rules: severe ones are hard rules, mild ones preferences. If `gold/` holds approved posts, read the newest few and match them; they are the author's real voice, stronger evidence than any profile line. Neither exists yet: say once that `x-humanizer --mode rubric-setup` can build the rubric, then continue. Rules: `../../references/memory.md`.
 
-**Story bank next.** If `../../references/story-bank.md` has `filled: yes`, load it and take every concrete detail (numbers, dates, named projects, positions) from there instead of asking mid-draft. **Never invent a figure, a date or a client name that is not in the bank or supplied by the user in this conversation.** If the bank has nothing that fits, ask the user, or say once that `x-humanizer --mode interview` fills it in 20 to 40 minutes. A draft with a plausible invented number is worse than a draft with none: one is vague, the other is a retraction.
+**Grounding (all drafts).** Opinions, quotes and figures come from what the user gave you or from the author's memory only. A point that needs the author's position, when they have not stated one, gets `[MY TAKE]` (or `[MY TAKE: on X]`), never an invented view. Every quote is checked word for word against the source before the draft is shown. Rules and checks: `../../references/source-grounding.md`.
+
+**Voice profile first (all drafts).** If the author's Voice Profile (see *Before you start*) has `filled: yes`, open that file and read all of it before drafting, and match the user's voice fingerprint, hard rules, and CTA/link style throughout. If it is not filled, mention once that `x-humanizer --mode profile` can learn their voice from a few posts, then proceed with the generic voice rules.
+
+**Story bank next.** If the author's Story Bank (see *Before you start*) has `filled: yes`, open that file and read all of it before drafting, and take every concrete detail (numbers, dates, named projects, positions) from there instead of asking mid-draft. **Never invent a figure, a date or a client name that is not in the bank or supplied by the user in this conversation.** If the bank has nothing that fits, ask the user, or say once that `x-humanizer --mode interview` fills it in 20 to 40 minutes. A draft with a plausible invented number is worse than a draft with none: one is vague, the other is a retraction.
 
 1. **Gather inputs.** Topic, angle, any rough draft, target audience (builders /
    founders / a niche), the goal (Conversation / Send / Follow / Read-through),
@@ -85,7 +106,7 @@ The goals are the actions X's ranking code weights most (`../../references/algor
    reports X's weighted length (emoji and CJK count 2, URLs 23), links,
    shorteners, @mentions, hashtags, bait phrases and near-duplicates of recent
    posts. Fix every FAIL. For a full pass-fail review, `x-humanizer --mode audit`.
-7. **Approval card.** Show: formula used, primary goal and the ranked action it
+7. **Judge, then the approval card.** If the author has a rubric or gold posts, first hand the draft to `x-humanizer --mode judge`: a clean-context check against their rules, at most 3 revise-and-judge rounds, then the draft goes to the author with whatever is still open (contract: `../x-humanizer/sub-skills/judge.md`). No `[MY TAKE]` may remain on the card, and the card shows the judge result if one ran. Show: formula used, primary goal and the ranked action it
    targets, full draft, weighted length, the precheck result, a posting window
    when the audience is awake (for accounts under 50,000 followers the first
    2 hours decide the small-account boost), and whether another post today
@@ -97,11 +118,15 @@ The goals are the actions X's ranking code weights most (`../../references/algor
    routing. If the content runs long, Publora auto-splits it into a numbered
    thread.
 
+**After approval: keep the approved text.** Save it as a gold post with `lib.memory.add_gold(root, approved_text, source="approved", post_id=<postGroupId, if one came back>)`, `root` being the memory folder (if `where` said it does not exist yet, create it first, from the user's working folder: `python3 "${CLAUDE_SKILL_DIR}/../../scripts/memory.py" init --plugin-data "${CLAUDE_PLUGIN_DATA}"`). If the author edits it before or after it goes out, `x-humanizer --mode learn` compares the two, saves the final and proposes rubric amendments, written only on their yes.
+
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` Voice rules. Additional skill-specific
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific
 rules:
 
+- Never write the author's opinion for them. No position in what they gave you: `[MY TAKE]`, resolved by the author before approval.
+- Quotes are copied word for word from the source, or not quoted at all.
 - The first line must stop the scroll on its own. Rewrite any opener that needs
   line 2 to make sense.
 - Keep a standard-account tweet inside 280 chars. If it does not fit, tighten it

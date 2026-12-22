@@ -10,6 +10,16 @@ ranking code actually rewards (`../../references/algorithm-heuristics.md`): a fe
 strong originals a day rather than many, posted while the audience is awake,
 with depth packaged as one long post or Article, and a daily reply block.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+
 ## When to use
 
 - User asks "plan my week on X" or "what should I post this week"

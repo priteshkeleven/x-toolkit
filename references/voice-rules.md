@@ -97,7 +97,7 @@ dead phrases or performed sincerity, not vocabulary:
 ## Algorithmic note (NLP-level)
 
 X's ranker predicts, per viewer, how likely they are to reply (weight 5),
-quote (5), send it on (copy link 20, DM 5) or follow (4), against a like's 0.66
+quote (7), send it on (copy link 20, DM 5) or follow (4), against a like's 0.708
 (`x-ranking-signals.md`). Before posting, check: does this give the right reader
 a reason to reply, quote, or send it to one specific person? If it only earns a
 passive like, sharpen it.

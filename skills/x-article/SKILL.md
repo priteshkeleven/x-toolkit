@@ -16,6 +16,23 @@ So an Article wins by being opened and finished, not by being long.
 The formatting tools come from wshuyi's x-article-publisher-skill (MIT), with
 fixes noted in each script.
 
+## Before you start
+
+These files are part of this skill, not background. Read them before the
+first draft (paths are from this skill's folder; in a Claude Code plugin the
+bundle root is `${CLAUDE_PLUGIN_ROOT}`):
+
+- `../../references/voice-rules.md`: the voice rules every draft follows.
+- `../../references/operating-rules.md`: the approval flow, how to run the
+  bundle's code, known gotchas.
+- The author's Voice Profile and Story Bank: run
+  `python3 "${CLAUDE_SKILL_DIR}/../../scripts/memory.py" where --plugin-data "${CLAUDE_PLUGIN_DATA}"`
+  from the user's working folder (never `cd` into the bundle first: the lookup
+  starts in the current folder) and read the `(read)` paths it prints. Outside a
+  Claude Code plugin use `python3 <bundle root>/scripts/memory.py where`. They
+  live outside the bundle so an update cannot wipe them: `../../references/memory.md`.
+
+
 ## When to use
 
 - "Turn this blog post / doc / thread into an X Article"
@@ -37,9 +54,7 @@ Not for a single post or long post (use `x-post-writer`) or a thread (use
 
 ## Steps
 
-**Voice profile and Story Bank first.** If `../../references/voice-profile.md`
-has `filled: yes`, match it. If `../../references/story-bank.md` has `filled:
-yes`, take numbers, dates and names from it. Never invent a figure, a client or
+**Voice profile and Story Bank first.** If the author has a filled Voice Profile (see *Before you start*), match it. If the author has a filled Story Bank (see *Before you start*), take numbers, dates and names from it. Never invent a figure, a client or
 a result; leave `{{your number}}` and flag it.
 
 1. **Get the material and the goal.** Source (notes, a doc, a thread, a blog
@@ -92,7 +107,7 @@ a result; leave `{{your number}}` and flag it.
 
 ## Hard rules
 
-Global voice rules: see root `SKILL.md` Voice rules. Additional skill-specific
+Global voice rules: `../../references/voice-rules.md`. Additional skill-specific
 rules:
 
 - The title and the first three lines carry the click and the stay. Rewrite

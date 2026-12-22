@@ -11,12 +11,12 @@ are the ones X's published ranking code pays for (weights and sources in
 
 | Goal | Ranked actions (weight) | What the post has to make likely |
 |---|---|---|
-| **Conversation** | reply 5, quote 5 (reply 20 on an original from a mutual follow) | the right reader answering or adding a take |
+| **Conversation** | reply 5, quote 7 (reply 20 on an original from a mutual follow) | the right reader answering or adding a take |
 | **Send** | share via copy link 20, via DM 5, share 2 | the reader forwarding it to one specific person |
 | **Follow** | follow author 4 | the reader wanting your next post |
 | **Read-through** | click dwell time 0.4/s, dwell, read-through retrieval | the reader opening it and finishing it |
 
-Reposts (1) and likes (0.66) are side effects, never the goal. Bookmarks have
+Reposts (1) and likes (0.708) are side effects, never the goal. Bookmarks have
 no ranking weight: a "save-worthy" post earns its rank as Send or Read-through.
 
 Formulas X1-X6 and X11 are **single-tweet** shapes (the whole idea fits in one
@@ -68,7 +68,7 @@ fold. The claim has to be true enough to defend in the replies and sharp enough
 to make a quote-tweet worth writing.
 
 **Warning:** A contrarian take you cannot back up gets ratio'd, and a take
-outside your field mostly earns mutes and "not interested" (-58.8, -52.3) from
+outside your field mostly earns mutes and "not interested" (-58.8, -61.8) from
 people who never followed you for it. Only ship the ones you would defend in
 person, about the field you post in.
 
@@ -189,7 +189,7 @@ it. Five real items beat ten weak ones.
 
 **Goal: Conversation, light.** A single tweet that names a feeling or a small
 universal moment with no setup. The reader sees themselves in it. It mostly
-earns likes, the action the ranker weights least (0.66), so use it for presence,
+earns likes, the action the ranker weights least (0.708), so use it for presence,
 not growth.
 
 ```

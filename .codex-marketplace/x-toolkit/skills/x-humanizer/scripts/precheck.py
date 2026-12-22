@@ -173,7 +173,7 @@ def check_unit(text: str, index: int, kind: str, limit: int) -> list[dict]:
     bait = BAIT_RE.findall(text)
     if bait:
         add("WARN", "bait", "engagement-bait phrasing (" + ", ".join(sorted({b.strip() for b in bait})) +
-            "); it invites 'not interested' (weight -52.3)")
+            "); it invites 'not interested' (weight -61.8)")
     words = len(WORD_RE.findall(text.lower()))
     dashes = text.count("—")
     cap = max(1, words // 100)

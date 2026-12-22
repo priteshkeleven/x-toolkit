@@ -19,7 +19,7 @@ Never let one pillar exceed 60% of the week.
 ## Why these pillars on X specifically
 
 - **Build-in-Public** over-indexes on X. A real metric (good or ugly) is the
-  easiest reply you can earn, and replies are weighted 5 against a like's 0.66.
+  easiest reply you can earn, and replies are weighted 5 against a like's 0.708.
 - **Insight** is where sends live. A hard number or a how-to is what readers
   forward to a colleague (copy-link share 20, DM share 5). Depth that gets
   finished also feeds read-through, which retrieval now trains on.
@@ -28,7 +28,7 @@ Never let one pillar exceed 60% of the week.
   Their value is the conversation and the mutual follows it creates, which later
   weight peers' replies on your originals at 20 instead of 5.
 - **Promotion** is capped low. A timeline that reads like an ad earns mutes
-  (-58.8) and "not interested" (-52.3). Prefer results that imply the product.
+  (-58.8) and "not interested" (-61.8). Prefer results that imply the product.
 
 ## Cadence, from the code
 
